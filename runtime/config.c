@@ -169,6 +169,10 @@
     .backups_on = 1,                                                                                \
     .save_backups = 10,                                                                             \
     .backup_location = "",                                                                          \
+    .webdav_enabled = 0,                                                                            \
+    .webdav_url = "",                                                                               \
+    .webdav_user = "",                                                                              \
+    .webdav_pass = "",                                                                              \
     .second_display = 0,                                                                            \
     .bottom_panels = BOTTOM_PANELS_DEFAULT,                                                         \
     .bottom_background = BOTTOM_BG_DARK,                                                            \
@@ -1063,6 +1067,10 @@ const ConfigSetting g_settings[] = {
     ON_OFF("Save Backups", "Backups", backups_on, false),
     {"Save Backups", "BackupsKept", SET_INT, F(save_backups), 0, 1, 100, NULL, NULL, false, ERR_BACKUPS},
     {"Save Backups", "BackupLocation", SET_TEXT, F(backup_location), sizeof g_config.backup_location, 0, 0, NULL, NULL, true, ERR_BACKUP_FOLDER},
+    ON_OFF("Save Sync", "WebDAV", webdav_enabled, false),
+    {"Save Sync", "WebDAVUrl", SET_TEXT, F(webdav_url), sizeof g_config.webdav_url, 0, 0, NULL, NULL, false, ERR_MISC},
+    {"Save Sync", "WebDAVUser", SET_TEXT, F(webdav_user), sizeof g_config.webdav_user, 0, 0, NULL, NULL, false, ERR_MISC},
+    {"Save Sync", "WebDAVPass", SET_TEXT, F(webdav_pass), sizeof g_config.webdav_pass, 0, 0, NULL, NULL, false, ERR_MISC},
 };
 #undef ON_OFF
 #undef KEYS

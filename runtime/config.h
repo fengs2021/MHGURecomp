@@ -155,6 +155,10 @@ typedef struct {
     int backups_on;           // [Save Backups] Backups: a copy of the save at each save (services/fs.c)
     int save_backups;         // [Save Backups] BackupsKept: how many of those copies are kept, 1-100
     char backup_location[256]; // [Save Backups] BackupLocation (PC): the folder the backups go in, "" <save folder>/backups
+    int webdav_enabled;       // [Save Sync] WebDAV: upload save_0 to WebDAV after each save (runtime/webdav.c)
+    char webdav_url[256];     // [Save Sync] WebDAVUrl: full URL of the remote folder, e.g. https://dav.example.com/MHGU
+    char webdav_user[128];    // [Save Sync] WebDAVUser: username (often the email)
+    char webdav_pass[128];    // [Save Sync] WebDAVPass: password / app password
     char save_dir[256];       // [Android] SaveFolder: the folder holding the save (save_0/), "" the app's own (fs.c)
     char game_dir[256];       // [Android] GameFolder: the folder holding exefs/ and romfs/, "" the app's own (main.c)
     char ldn_ryu_servers[256]; // [Multiplayer] RyuServers: Ryujinx LDN servers searched for crossplay (host[:port], comma separated); "" none

@@ -15,6 +15,7 @@
 #include "../kernel.h"
 #include "../mods.h"
 #include "../romfs.h"
+#include "../webdav.h"
 
 #define FS_PATH_NOT_FOUND MAKE_RESULT(2, 1)
 #define FS_PATH_EXISTS MAKE_RESULT(2, 2)
@@ -520,6 +521,7 @@ static void save_backup(const char *save) {
         step[0] = 0;
     } else {
         LOG("[fs] save backup: %s (%.1f s)\n", path, rt_uptime());
+        webdav_sync_upload(save);  // [Save Sync] upload save_0 asynchronously after a successful backup
         if (replace) {
             if (strcmp(name, names[n - 1])) delete_backup(old, 1);
             LOG("[fs] (it replaces %s, the same save's first step)\n", names[n - 1]);

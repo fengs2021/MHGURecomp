@@ -417,6 +417,7 @@ bool equal(const Config &a, const Config &b) {
     SAME(bonus_content);
     SAME(backups_on);
     SAME(save_backups);
+    SAME(webdav_enabled);
     SAME(village_in_hub);
     SAME(quest_hold_send);
     SAME(share_urgent);
@@ -456,7 +457,7 @@ bool equal(const Config &a, const Config &b) {
     if (memcmp(a.binds, b.binds, sizeof a.binds))
         return false;
     if (strcmp(a.ldn_join, b.ldn_join) || strcmp(a.ldn_server, b.ldn_server) || strcmp(a.ldn_key, b.ldn_key) ||
-        strcmp(a.chat_key, b.chat_key) || strcmp(a.pause_key, b.pause_key) || strcmp(a.forge_key, b.forge_key) || strcmp(a.controller, b.controller) || strcmp(a.save_dir, b.save_dir) || strcmp(a.save_location, b.save_location) || strcmp(a.backup_location, b.backup_location) || strcmp(a.game_dir, b.game_dir))
+        strcmp(a.chat_key, b.chat_key) || strcmp(a.pause_key, b.pause_key) || strcmp(a.forge_key, b.forge_key) || strcmp(a.controller, b.controller) || strcmp(a.save_dir, b.save_dir) || strcmp(a.save_location, b.save_location) || strcmp(a.backup_location, b.backup_location) || strcmp(a.webdav_url, b.webdav_url) || strcmp(a.webdav_user, b.webdav_user) || strcmp(a.webdav_pass, b.webdav_pass) || strcmp(a.game_dir, b.game_dir))
         return false;
     if (strcmp(a.ldn_ryu_servers, b.ldn_ryu_servers) || strcmp(a.ldn_ryu_host, b.ldn_ryu_host) ||
         strcmp(a.ldn_ryu_pass, b.ldn_ryu_pass) || strcmp(a.ldn_room_server, b.ldn_room_server) ||
@@ -3052,6 +3053,18 @@ std::vector<Row> main_rows() {
         action(r, "backup.location.reset", tr("Use the save folder"), []() { s.draft.backup_location[0] = 0; },
                *c.backup_location != 0);
         r.back().help = tr("Puts the save backups in a backups folder in the save folder again, after Save and a restart. Backups in the other folder are left where they are.");
+        header(r, "webdav.header", tr("Save sync (WebDAV)"));
+        add_bool(r, "webdav.enabled", "Sync save to WebDAV", &c.webdav_enabled, ini("WebDAV"));
+        r.back().help = tr("After each save, upload save_0's files to the WebDAV folder below (e.g. Nutstore/坚果云 WebDAV). Runs in the background; the game save is never blocked. Press Save in the menu to apply.");
+        text(r, "webdav.url", "WebDAV URL", c.webdav_url, sizeof c.webdav_url,
+             *c.webdav_url ? c.webdav_url : tr("WebDAV folder URL"), ini("WebDAVUrl"));
+        r.back().help = tr("The full URL of the remote folder, e.g. https://dav.jianguoyun.com/dav/MHGU. Press Save, then restart the game.");
+        text(r, "webdav.user", "WebDAV user", c.webdav_user, sizeof c.webdav_user,
+             *c.webdav_user ? c.webdav_user : tr("Username / email"), ini("WebDAVUser"));
+        r.back().help = tr("Your WebDAV username (for Nutstore, usually the account email).");
+        text(r, "webdav.pass", "WebDAV password", c.webdav_pass, sizeof c.webdav_pass,
+             *c.webdav_pass ? c.webdav_pass : tr("Password / app password"), ini("WebDAVPass"));
+        r.back().help = tr("Your WebDAV password or app password. Stored in mhgurecomp.ini in plain text: keep that file private.");
 #endif
         break;
 #ifdef __ANDROID__

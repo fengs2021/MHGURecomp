@@ -33,3 +33,23 @@ __pycache__/
 # the hub server built in place (server/README.md)
 server/mhgurecomp-hubserver
 server/mhgurecomp-hubserver.exe
+build-env-artifacts/
+build-*.log
+build-*.sh
+pac-*.sh
+test_webdav.c
+test_webdav.exe
+test-launch.ps1
+test-link*.ps1
+check-temp.ps1
+run-webdav-test.ps1
+fix-ini.py
+python3.exe
+pre-webdav-backup/
+obj/
+build/
+generated/
+third_party/sdl3/
+third_party/zstd/
+third_party/shaderc/
+third_party/ffmpeg/
