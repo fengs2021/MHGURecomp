@@ -151,6 +151,7 @@ static inline const char *settings_text_zh(const char *english) {
         {"WebDAV password", "WebDAV 密码"},
         {"Password / app password", "密码 / 应用密码"},
         {"Your WebDAV password or app password. Stored in mhgurecomp.ini in plain text: keep that file private.", "你的 WebDAV 密码或应用密码。以明文保存在 mhgurecomp.ini 中：请妥善保管该文件。"},
+        {"Pastes the clipboard's text at the cursor, for long values such as a WebDAV URL. Ctrl+V does the same on a keyboard.", "把剪贴板中的文本粘贴到光标处，适合 WebDAV 地址这类较长的内容。使用键盘时 Ctrl+V 效果相同。"},
         {"Invalid backup folder (one line, no ';' or '#').", "备份文件夹无效（仅一行，不能包含 ';' 或 '#'）。"},
         {"Invalid bottom screen panel list (one line, no ';' or '#').", "下屏幕面板列表无效（仅一行，不能包含 ';' 或 '#'）。"},
         {"Invalid wallpaper file name (one line, no ';' or '#').", "壁纸文件名无效（仅一行，不能包含 ';' 或 '#'）。"},

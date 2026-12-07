@@ -3285,6 +3285,8 @@ std::vector<Row> rows_for_view(bool *open) {
         });
         action(r, "key.space", tr("Space"), []() { insert(" "); });
         action(r, "key.case", tr("Case"), []() { s.keyboard.upper = !s.keyboard.upper; });
+        action(r, "key.paste", tr("Paste"), []() { paste_clipboard(); });
+        r.back().help = tr("Pastes the clipboard's text at the cursor, for long values such as a WebDAV URL. Ctrl+V does the same on a keyboard.");
         action(r, "key.accept", tr("Accept"), []() { accept_keyboard(); });
         action(r, "key.cancel", tr("Cancel"), []() { pop(); });
     } else if (s.view == View::Conflicts) {
