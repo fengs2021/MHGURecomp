@@ -3,6 +3,10 @@
 // Same settings are read from g_config (Save Sync section) on each trigger; no state is cached.
 #include <stdbool.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 // Called from services/fs.c after a successful save_0 backup. Uploads the save files asynchronously.
 void webdav_sync_upload(const char *save_dir);
 
@@ -17,3 +21,7 @@ bool webdav_get_file(const char *url, const char *user, const char *pass, const 
 
 // Ensure the remote directory exists (MKCOL, ignores 405). Returns true if the path is usable.
 bool webdav_mkcol(const char *url, const char *user, const char *pass);
+
+#ifdef __cplusplus
+}
+#endif

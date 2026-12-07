@@ -10,6 +10,7 @@
 #include "cheats.h"
 #include "forge.h"
 #include "overlay.h"
+#include "webdav.h"
 #include "keymap.h"
 #include "modorder.h"
 #include "net/net.h"
@@ -3065,6 +3066,11 @@ std::vector<Row> main_rows() {
         text(r, "webdav.pass", "WebDAV password", c.webdav_pass, sizeof c.webdav_pass,
              *c.webdav_pass ? c.webdav_pass : tr("Password / app password"), ini("WebDAVPass"));
         r.back().help = tr("Your WebDAV password or app password. Stored in mhgurecomp.ini in plain text: keep that file private.");
+        action(r, "webdav.restore", tr("Restore the save from WebDAV"), []() {
+            webdav_sync_download();
+            s.error = tr("Restored. Close the game now, so it loads the restored save.");
+        });
+        r.back().help = tr("Downloads the newest Android_MHGU_*.zip from the WebDAV folder (the phone's format) and writes it into save_0/system, keeping the old one as system.webdav-bak. Close the game afterwards: it loads the save at the next start.");
 #endif
         break;
 #ifdef __ANDROID__
