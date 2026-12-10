@@ -11,6 +11,11 @@
 #ifdef __ANDROID__
 #define GUEST_BASE 0x1000000000ull   // 64 GB: most Android kernels give a process 512 GB (39-bit addresses), and map
                                      // its libraries and heap near the top of that
+#elif defined(__OHOS__)
+extern uint64_t g_guest_base;        // chosen at load time by platform/ohos.c: the 197 MB core library and the
+                                     // 115 MB game library live where the loader put them, and on HarmonyOS that
+                                     // can be inside a fixed 64 GB window, so the guest base is probed at startup
+#define GUEST_BASE (g_guest_base)
 #else
 #define GUEST_BASE 0x10000000000ull  // 1 TB: claimed at startup (runtime/main.c)
 #endif

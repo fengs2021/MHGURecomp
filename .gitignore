@@ -33,3 +33,18 @@ __pycache__/
 # the hub server built in place (server/README.md)
 server/mhgurecomp-hubserver
 server/mhgurecomp-hubserver.exe
+# OHOS build artifacts and large binaries (ohos-port-v2)
+ohos/mhgu-hap/entry/libs/
+ohos/mhgu-hap/entry/build/
+ohos/mhgu-hap/oh_modules/
+ohos/mhgu-hap/entry/oh_modules/
+ohos/mhgu-hap/.hvigor/
+*.log
+build-compile*.sh
+build-dd.sh
+build-dl.sh
+build-fix.sh
+dl_out.bin
+obj/
+build/
+generated/
